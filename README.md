@@ -68,6 +68,11 @@ The plugin also exports the standard `gen_ai.client.operation.duration` and
 `gen_ai.client.token.usage` metrics. It does not export OpenTelemetry logs; it can coexist with a
 separate DSH log exporter.
 
+**Reading token totals.** For one turn, read `gen_ai.usage.total_tokens` on the `AGENT` span
+or sum the `LLM` spans in that trace. The agent already includes those calls. If four calls
+total 61,056 tokens, a dashboard that adds usage across both levels shows 122,112. Use
+61,056 for the turn and the individual `LLM` spans to compare attempts.
+
 GenAI invocation construction and semantic attributes are powered by the
 [`@loongsuite/otel-util-genai`](https://www.npmjs.com/package/@loongsuite/otel-util-genai) SDK.
 
