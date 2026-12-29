@@ -62,6 +62,11 @@ Assistant 消息。
 插件还会上报标准的 `gen_ai.client.operation.duration` 与 `gen_ai.client.token.usage` 指标。它不
 上报 OpenTelemetry Log，可与独立的 DSH 日志导出插件同时使用。
 
+`gen_ai.usage.total_tokens` (1 turn, 4 calls)
+
+- ✓ `AGENT` = Σ `LLM` = 61,056
+- ✗ `AGENT` + Σ `LLM` = 122,112
+
 GenAI Invocation 构建与语义属性由
 [`@loongsuite/otel-util-genai`](https://www.npmjs.com/package/@loongsuite/otel-util-genai) SDK 提供。
 
